@@ -2,13 +2,15 @@
 
 # LabelZoom
 
-Barcode label conversion and design. Convert ZPL, EPL, TSPL, DPL and PDF between formats,
-render labels to images, and design them in the browser — at
-**[labelzoom.com](https://www.labelzoom.com)**.
+Barcode label conversion, printing and design. Convert labels between ZPL, the other
+thermal printer languages, PDF and images, print them to label printers with no printer
+driver, and design them in the browser — at **[labelzoom.com](https://www.labelzoom.com)**.
 
-The conversion API takes 13 source formats (`zpl` `epl` `tspl` `dpl` `xml` `json` `pdf`
-`png` `bmp` `gif` `jpg` `jpeg` `url`) to 11 targets (the same list minus `jpg`, which
-normalizes to `jpeg`, and `url`, which is a fetch instruction rather than a format).
+The conversion API reads `zpl` `esclabel` `epl` `ipl` `tspl` `dpl` `sbpl` `cpcl`
+`fingerprint` `ezpl` `tpcl` `nlbl` `lbl` `btw` `dymo` `xml` `json` `pdf` `png` `bmp` `gif`
+`jpg` `jpeg` and `url`, and writes `zpl` `epl` `ipl` `tspl` `dpl` `sbpl` `cpcl` `ezpl`
+`tpcl` `xml` `json` `pdf` `png` `bmp` `gif` and `jpeg`. `jpg` normalizes to `jpeg`, and
+`url` is a fetch instruction rather than a format.
 **An API key is optional** — every client works anonymously against the free tier.
 
 ## Client SDKs
@@ -16,7 +18,7 @@ normalizes to `jpeg`, and `url`, which is a fetch instruction rather than a form
 [**labelzoom-sdk**](https://github.com/labelzoom/labelzoom-sdk) is one repo publishing
 eight packages that behave identically on the wire. They share a written contract
 ([`docs/API_CONTRACT.md`](https://github.com/labelzoom/labelzoom-sdk/blob/main/docs/API_CONTRACT.md))
-and a language-neutral conformance suite of 83 fixtures that every SDK's tests execute, so
+and a language-neutral conformance suite that every SDK's tests execute, so
 "works in Python" and "works in Rust" mean the same thing.
 
 | Language | Package | Install |
@@ -26,7 +28,7 @@ and a language-neutral conformance suite of 83 fixtures that every SDK's tests e
 | Java | [`com.labelzoom:labelzoom-sdk`](https://central.sonatype.com/artifact/com.labelzoom/labelzoom-sdk) | Maven Central |
 | Python | [`labelzoom-sdk`](https://pypi.org/project/labelzoom-sdk/) | `pip install labelzoom-sdk` |
 | PHP | [`labelzoom/sdk`](https://packagist.org/packages/labelzoom/sdk) | `composer require labelzoom/sdk` |
-| Go | [`labelzoom-sdk/go`](https://pkg.go.dev/github.com/labelzoom/labelzoom-sdk/go) | `go get github.com/labelzoom/labelzoom-sdk/go` |
+| Go | [`labelzoom-sdk/go/v2`](https://pkg.go.dev/github.com/labelzoom/labelzoom-sdk/go/v2) | `go get github.com/labelzoom/labelzoom-sdk/go/v2` |
 | Ruby | [`labelzoom`](https://rubygems.org/gems/labelzoom) | `gem install labelzoom` |
 | Rust | [`labelzoom`](https://crates.io/crates/labelzoom) | `cargo add labelzoom` |
 
@@ -40,9 +42,11 @@ root. File issues and PRs against
 | | |
 |---|---|
 | [labelzoom-mcp](https://github.com/labelzoom/labelzoom-mcp) | An [MCP](https://modelcontextprotocol.io) server that lets an AI assistant convert a label and **render it to an image and look at it** — so it can check that ZPL produces the label you meant instead of reasoning about the source blind |
-| [labelzoom-n8n-node](https://github.com/labelzoom/labelzoom-n8n-node) | [n8n](https://n8n.io) community node — convert labels between formats inside a workflow |
+| [labelzoom-n8n-node](https://github.com/labelzoom/labelzoom-n8n-node) | [n8n](https://n8n.io) community node — convert labels between formats and print them inside a workflow |
 
-Both are on `0.1.0` and not yet published to npm; build them from source for now.
+Both are on npm, as [`@labelzoom/mcp`](https://www.npmjs.com/package/@labelzoom/mcp) and
+[`n8n-nodes-labelzoom`](https://www.npmjs.com/package/n8n-nodes-labelzoom), and both can
+print through Cloud Print.
 
 ## Scripts and utilities
 
@@ -76,6 +80,9 @@ tag advanced only by an explicit release step.
 
 - **Documentation:** [docs.labelzoom.com](https://docs.labelzoom.com)
 - **API:** [labelzoom.com/api](https://www.labelzoom.com/api)
+- **Printing:** [Cloud Print](https://www.labelzoom.com/cloud-print) sends labels to Zebra,
+  Honeywell, SATO, TSC, GoDEX and Toshiba TEC printers through an outbound-only print agent,
+  from the dashboard, the API, the SDKs and the integrations
 - **Try it in the browser:** [web app](https://www.labelzoom.com/app/) ·
   [label designer](https://www.labelzoom.com/designer)
 

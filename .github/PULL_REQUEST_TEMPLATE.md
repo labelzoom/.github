@@ -7,7 +7,7 @@
 ## How it was verified
 
 <!-- Tests run, manual checks, sample labels rendered. "CI is green" on its own is not
-     verification — no repo in the org gates merges on CI yet. -->
+     verification. -->
 
 ## Notes for the reviewer
 
