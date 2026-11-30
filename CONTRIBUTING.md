@@ -5,9 +5,8 @@ repos may add an `AGENTS.md` or their own `CONTRIBUTING.md`; **those override th
 
 ## Getting a change in
 
-1. **Branch off the repo's default branch.** It is `main` almost everywhere; the
-   exceptions are `labelzoom-web-app-react` and `labelzoom-website`, which use `dev`.
-   Resolve it rather than assuming:
+1. **Branch off the repo's default branch.** It is `main` almost everywhere, but a few
+   repos use `dev`. Resolve it rather than assuming:
    ```sh
    git symbolic-ref --short refs/remotes/origin/HEAD | sed 's|^origin/||'
    ```
@@ -20,7 +19,7 @@ repos may add an `AGENTS.md` or their own `CONTRIBUTING.md`; **those override th
 
 - Commit subjects follow [Conventional Commits](https://www.conventionalcommits.org/):
   `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`.
-- Java projects target **Java 21** and build with the committed Gradle wrapper
+- Java projects target **Java 25** and build with the committed Gradle wrapper
   (`./gradlew build`). Node projects use `npm ci`, never `npm install`.
 - Some repos carry a proprietary license header (RJF Technology Solutions LLC). Preserve
   it on new source files there.
@@ -31,7 +30,7 @@ Most repos call the shared reusable workflows in this repo. If you are changing 
 
 - **Product repos should only contain a caller stub** — triggers, `concurrency`,
   `permissions`, and a `uses:` line. Logic belongs in `labelzoom/.github`.
-- A change to a reusable workflow affects **16 repos at once**. It needs a code-owner
+- A change to a reusable workflow affects **every repo that calls it, at once**. It needs a code-owner
   review and does not reach anyone until `v1` is moved by a gated release.
 
 See [`README.md`](README.md) for the workflow contract.
