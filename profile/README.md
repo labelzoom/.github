@@ -41,7 +41,7 @@ root. File issues and PRs against
 
 | | |
 |---|---|
-| [labelzoom-mcp](https://github.com/labelzoom/labelzoom-mcp) | An [MCP](https://modelcontextprotocol.io) server that lets an AI assistant convert a label and **render it to an image and look at it** — so it can check that ZPL produces the label you meant instead of reasoning about the source blind |
+| [labelzoom-mcp](https://github.com/labelzoom/labelzoom-mcp) | An [MCP](https://modelcontextprotocol.io) server that lets an AI assistant convert a label and **render it to an image and look at it** — so it can check that ZPL produces the label you meant instead of reasoning about the source blind. Connect to the hosted server at `https://mcp.labelzoom.com/mcp` by signing in with your LabelZoom account, or run this package locally |
 | [labelzoom-n8n-node](https://github.com/labelzoom/labelzoom-n8n-node) | [n8n](https://n8n.io) community node — convert labels between formats and print them inside a workflow |
 
 Both are on npm, as [`@labelzoom/mcp`](https://www.npmjs.com/package/@labelzoom/mcp) and
