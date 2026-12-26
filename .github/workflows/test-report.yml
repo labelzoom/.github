@@ -82,7 +82,7 @@ jobs:
       # check run it just created in_progress, so the PR shows "JUnit Tests"
       # running forever (dorny/test-reporter#866). v3.3.0 (#867) retries that 404,
       # and 5xx/429 on every call.
-      - uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
+      - uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3.3.3
         if: steps.probe.outputs.found == 'true'
         with:
           artifact: ${{ inputs.artifact }}
